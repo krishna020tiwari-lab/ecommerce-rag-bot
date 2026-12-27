@@ -1,8 +1,28 @@
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 import chromadb
-from chromadb.utils import embedding_functions
-BASE_DIR = Path(__file__).resolve().parent
-client = chromadb.PersistentClient(path=str(BASE_DIR / "chroma_db"))
+from chromadb import Documents, EmbeddingFunction, Embeddings
+from google import genai
 
-embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
-collection = client.get_or_create_collection(name="support_policies",embedding_function=embedding_fn)
+load_dotenv()
+
+BASE_DIR = Path(__file__).resolve().parent
+genai_client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+
+class GeminiEmbeddingFunction(EmbeddingFunction):
+    def __call__(self, input: Documents) -> Embeddings:
+        response = genai_client.models.embed_content(
+            model="text-embedding-004",
+            contents=input,
+        )
+        return [e.values for e in response.embeddings]
+
+
+client = chromadb.PersistentClient(path=str(BASE_DIR / "chroma_db"))
+embedding_fn = GeminiEmbeddingFunction()
+collection = client.get_or_create_collection(
+    name="support_policies",
+    embedding_function=embedding_fn,
+)
