@@ -26,3 +26,25 @@ The Standard plan covers core features for one user. The Premium plan includes p
 
 # Troubleshooting & Reset
 If your headphones will not pair with your phone, remove the device from your phone's Bluetooth list, turn Bluetooth off and on, put the headphones in pairing mode, and pair them again. To wipe the device and start fresh, back up your data first, open Settings, choose 'Reset', and select 'Factory reset'.
+
+# Cancellation Policy
+
+1. Customers can cancel their orders before the order has been shipped.
+
+2. Once an order has been shipped, customers cannot cancel it directly. They must follow the return policy.
+
+3. To cancel an order, customers must contact customer support or use the cancellation option available in their account.
+
+4. If an order is successfully cancelled before shipment, the customer will receive a full refund.
+
+5. Refunds for cancelled prepaid orders will be processed within 5-7 business days.
+
+6. Cash on Delivery (COD) orders can be cancelled without any refund process if cancelled before shipment.
+
+7. Orders that are already out for delivery cannot be cancelled through the normal cancellation process.
+
+8. If a cancellation request is rejected because the order has already been shipped, customers may request a return after receiving the product, subject to the return policy.
+
+9. If an order contains multiple products, customers  allowed to cancel individual items before shipment.
+
+10. The cancellation status can be checked through the customer's account or by contacting customer support.
