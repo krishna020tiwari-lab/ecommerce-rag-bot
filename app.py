@@ -2,11 +2,13 @@ import streamlit as st
 from pathlib import Path
 import subprocess
 import sys
+from ingest import ingest
 
-# Build ChromaDB index automatically on first run in the cloud
-BASE_DIR = Path(__file__).resolve().parent
-if not (BASE_DIR / "chroma_db").exists():
-    subprocess.run([sys.executable, str(BASE_DIR / "ingest.py")], check=True)
+
+@st.cache_resource
+def run_ingestion():
+    ingest()
+run_ingestion()
 
 from generate import generate_answer
 
