@@ -11,8 +11,8 @@ def ingest():
     stale_ids = list(existing_ids - set(ids))
     if stale_ids:
         collection.delete(ids=stale_ids)
-        collection.upsert(ids=ids, documents=sections)
-    print(f"Indexed {collection.count()} sections.")
+    collection.upsert(ids=ids, documents=sections)
+print(f"Indexed {collection.count()} sections.")
 
 if __name__ == "__main__":
     ingest()
